@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./style/upload.css" />
+    <title>Pneumonia Detector</title>
+</head>
+<body>
+    <nav>
+        <div class="nav__header">
+            <div class="nav__logo">
+                <a href="index.html">
+                    <img src="assets/Black_Humain_Lung_Trachea_Respiratory_Icon_Vector-removebg-preview.png" alt="GScon Logo" class="logo-image" />
+                </a>
+            </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="upload.html">Upload Foto</a></li>
+            <li><a href="index.html#contact">Contact us</a></li>
+            <li><a href="login.html" class="btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="section__container upload__container" id="upload">
+        <h2 class="section__header">Upload Foto Rontgen Dada</h2>
+        <p class="section__description">
+            Unggah foto rontgen dada Anda untuk dianalisis oleh AI kami. 
+            Sistem akan memberikan hasil deteksi pneumonia dalam beberapa detik.
+        </p>
+        <div class="upload__box">
+            <div class="upload__area" id="uploadArea">
+                <i class="ri-upload-cloud-2-line"></i>
+                <h3>Klik atau Seret Gambar ke Sini</h3>
+                <p>Format: JPG, PNG, JPEG (Maks. 5MB)</p>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;" />
+                <button class="btn upload__btn" onclick="document.getElementById('fileInput').click()">
+                    Pilih File
+                </button>
+            </div>
+            <div class="preview__area" id="previewArea" style="display: none;">
+                <img id="previewImage" src="" alt="Preview" />
+                <div class="preview__actions">
+                    <button class="btn analyze__btn" id="analyzeBtn">Analisis Sekarang</button>
+                    <button class="btn secondary__btn" id="resetBtn">Ganti Gambar</button>
+                </div>
+            </div>
+            <div class="result__area" id="resultArea" style="display: none;">
+                <h3>Hasil Analisis</h3>
+                <div class="result__content">
+                    <div class="result__status" id="resultStatus"></div>
+                    <div class="result__percentage" id="resultPercentage"></div>
+                    <p class="result__note">
+                        <strong>Catatan:</strong> Hasil ini merupakan prediksi AI dan bukan diagnosis medis. 
+                        Silakan konsultasikan dengan dokter untuk diagnosis yang akurat.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="./script/upload.js"></script>
+</body>
+</html>
